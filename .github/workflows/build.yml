@@ -27,7 +27,7 @@ jobs:
           npm install
           node prepare.mjs
           npx cap add android
-          for p in ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION POST_NOTIFICATIONS RECORD_AUDIO SCHEDULE_EXACT_ALARM; do
+          for p in ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION POST_NOTIFICATIONS RECORD_AUDIO SCHEDULE_EXACT_ALARM FOREGROUND_SERVICE FOREGROUND_SERVICE_MEDIA_PLAYBACK; do
             sed -i "s|</manifest>|<uses-permission android:name=\"android.permission.$p\" />\n</manifest>|" android/app/src/main/AndroidManifest.xml
           done
           mkdir -p android/app/src/main/res/raw
