@@ -1,1 +1,39 @@
 
+name: Build APK
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: رابط موقعك
+        default: https://example.com
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: unzip -q '*.zip'
+      - name: Build
+        working-directory: alyassein-main/android-app
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          echo "{\"apiBase\":\"$SITE\"}" > config.json
+          npm install
+          node prepare.mjs
+          npx cap add android
+          for p in ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION POST_NOTIFICATIONS RECORD_AUDIO SCHEDULE_EXACT_ALARM; do
+            sed -i "s|</manifest>|<uses-permission android:name=\"android.permission.$p\" />\n</manifest>|" android/app/src/main/AndroidManifest.xml
+          done
+          mkdir -p android/app/src/main/res/raw
+          for f in ../public/athan-*.mp3; do cp "$f" "android/app/src/main/res/raw/$(basename "$f" | tr - _)"; done
+          npx capacitor-assets generate --android
+          npx cap sync android
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alyaseen-apk
+          path: alyassein-main/android-app/android/app/build/outputs/apk/debug/app-debug.apk
