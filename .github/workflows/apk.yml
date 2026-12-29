@@ -8,7 +8,7 @@ jobs:
         working-directory: alyassein-main/android-app
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -oq alyaseen-v8.zip
+      - run: unzip -oq "$(ls -v alyaseen*.zip | tail -n 1)"
         working-directory: .
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
