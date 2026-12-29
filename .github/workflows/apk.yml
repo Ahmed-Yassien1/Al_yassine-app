@@ -1,4 +1,3 @@
-
 name: Build APK
 on: workflow_dispatch
 jobs:
@@ -9,7 +8,7 @@ jobs:
         working-directory: alyassein-main/android-app
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -oq alyaseen-v7.zip
+      - run: unzip -oq alyaseen-v8.zip
         working-directory: .
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
